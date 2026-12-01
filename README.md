@@ -1,4 +1,4 @@
-# Assets Directory
+ # Assets Directory
 
 This folder holds static visual assets for the Haven Living PG Finder:
 - `images/`: High-resolution PG interior/exterior photography and 360° panoramas.
