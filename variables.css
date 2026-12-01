@@ -1,0 +1,48 @@
+/**
+ * Haven Living — Design Tokens & Variables
+ * Phase 1: Project Setup & Design Tokens
+ * 
+ * Provides centralized CSS custom properties for warm, cozy, minimalist styling.
+ */
+
+:root {
+  /* Cream Shades (Warm Backgrounds & Surface Cards) */
+  --color-cream-50: #FFFDF9;
+  --color-cream-100: #FAF7F2;
+  --color-cream-200: #F2ECE3;
+  --color-cream-300: #EAE0D2;
+
+  /* Taupe Shades (Borders & Muted Text) */
+  --color-taupe-200: #E5DDD0;
+  --color-taupe-300: #D5C9B8;
+  --color-taupe-400: #B8A996;
+  --color-taupe-500: #8C7E6E;
+
+  /* Earth / Espresso Shades (Headings & Primary Actions) */
+  --color-earth-700: #59483B;
+  --color-earth-800: #4A3B30;
+  --color-earth-900: #3D3128;
+
+  /* Botanical Sage & Olive (Verification Badges & Accents) */
+  --color-sage-50: #F1F4EF;
+  --color-sage-200: #D3DDD0;
+  --color-sage-700: #4F614A;
+  --color-sage-800: #3E4D3A;
+
+  /* Warm Terracotta & Clay (Rating Stars, Curfew & Heart Accent) */
+  --color-clay-50: #F8F0EC;
+  --color-clay-200: #E6CFC4;
+  --color-clay-600: #9E6248;
+  --color-clay-700: #824E37;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Transitions & Shadows */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease-in-out;
+  --shadow-warm-sm: 0 1px 3px rgba(61, 49, 40, 0.08);
+  --shadow-warm-md: 0 4px 14px rgba(61, 49, 40, 0.12);
+  --shadow-warm-lg: 0 10px 30px rgba(61, 49, 40, 0.16);
+}

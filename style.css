@@ -1,0 +1,74 @@
+/**
+ * Haven Living — Global Styles & Components
+ * Phase 2: Semantic HTML & Core Layout
+ */
+
+@import url('./variables.css');
+
+/* Base Reset & Typography */
+body {
+  font-family: var(--font-heading);
+  background-color: var(--color-cream-100);
+  color: var(--color-earth-900);
+  -webkit-tap-highlight-color: transparent;
+  min-height: 100vh;
+}
+
+/* Warm Minimalist Range Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  background: var(--color-taupe-200);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-earth-900);
+  border: 3px solid var(--color-cream-50);
+  box-shadow: 0 2px 6px rgba(61, 49, 40, 0.28);
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: var(--color-earth-700);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-earth-900);
+  border: 3px solid var(--color-cream-50);
+  box-shadow: 0 2px 6px rgba(61, 49, 40, 0.28);
+  cursor: pointer;
+}
+
+/* Custom Ergonomic Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: var(--color-cream-200);
+  border-radius: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #C7B9A5;
+  border-radius: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-taupe-500);
+}

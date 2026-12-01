@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven Living — LPU Student PG Finder | 50+ Verified &amp; Demo Listings</title>
+
+  <!-- External CDNs -->
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Supabase JS Client for Live PostgreSQL Integration -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDF9',
+              100: '#FAF7F2',
+              200: '#F2ECE3',
+              300: '#EAE0D2',
+            },
+            taupe: {
+              200: '#E5DDD0',
+              300: '#D5C9B8',
+              400: '#B8A996',
+              500: '#8C7E6E',
+            },
+            earth: {
+              700: '#59483B',
+              800: '#4A3B30',
+              900: '#3D3128',
+            },
+            sage: {
+              50: '#F1F4EF',
+              200: '#D3DDD0',
+              700: '#4F614A',
+              800: '#3E4D3A',
+            },
+            clay: {
+              50: '#F8F0EC',
+              200: '#E6CFC4',
+              600: '#9E6248',
+              700: '#824E37',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Segregated Modular CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#FAF7F2] text-[#3D3128] antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- 1. ULTRA-MINIMAL TOP NAVBAR WITH BOTANICAL SAGE & OLIVE VINES         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DDD0] overflow-hidden">
+    <!-- Botanical Muted Olive & Warm Sage Leaves/Vines Accent (Top Left & Top Right) -->
+    <svg class="pointer-events-none absolute top-0 left-0 w-44 sm:w-64 h-16 opacity-35 text-[#4F614A]" viewBox="0 0 260 64" fill="none" aria-hidden="true">
+      <path d="M-8 6 C 45 24, 98 10, 152 26 C 185 36, 215 22, 245 30" stroke="#6B7E62" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M22 14 C 14 26, 24 38, 34 30 C 38 24, 30 15, 22 14 Z" fill="#8A9C7E"/>
+      <path d="M58 17 C 66 5, 80 7, 75 18 C 72 24, 62 22, 58 17 Z" fill="#5D7056"/>
+      <path d="M96 18 C 90 31, 102 41, 110 31 C 113 25, 104 18, 96 18 Z" fill="#8A9C7E"/>
+      <path d="M136 22 C 146 10, 160 13, 154 24 C 150 29, 141 27, 136 22 Z" fill="#6B7E62"/>
+      <path d="M178 28 C 174 39, 185 46, 191 37 C 193 32, 184 27, 178 28 Z" fill="#9DAE91"/>
+    </svg>
+
+    <svg class="pointer-events-none absolute top-0 right-0 w-44 sm:w-64 h-16 opacity-35 text-[#4F614A] -scale-x-100" viewBox="0 0 260 64" fill="none" aria-hidden="true">
+      <path d="M-8 6 C 45 24, 98 10, 152 26 C 185 36, 215 22, 245 30" stroke="#6B7E62" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M22 14 C 14 26, 24 38, 34 30 C 38 24, 30 15, 22 14 Z" fill="#8A9C7E"/>
+      <path d="M58 17 C 66 5, 80 7, 75 18 C 72 24, 62 22, 58 17 Z" fill="#5D7056"/>
+      <path d="M96 18 C 90 31, 102 41, 110 31 C 113 25, 104 18, 96 18 Z" fill="#8A9C7E"/>
+      <path d="M136 22 C 146 10, 160 13, 154 24 C 150 29, 141 27, 136 22 Z" fill="#6B7E62"/>
+    </svg>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Left: Haven Living Brand Wordmark + Slogan -->
+      <a href="#top" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-[#4F614A] group-hover:bg-[#3E4D3A] flex items-center justify-center text-[#FAF7F2] shadow-2xs transition" title="Haven Living — Student PG Finder">
+          <svg class="w-5 h-5 text-[#FAF7F2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-9z"/>
+            <path d="M7 16v-3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3"/>
+            <circle cx="9.5" cy="14" r="1" fill="currentColor"/>
+            <path d="M7 16h10"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-[#3D3128]">Haven Living</span>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#F1F4EF] text-[#4F614A] border border-[#D3DDD0]">
+              LPU PG • ₹0 Brokerage
+            </span>
+          </div>
+          <span class="text-[11px] italic font-medium text-[#5D7056] hidden sm:block">Cozy corner, warm company.</span>
+        </div>
+      </a>
+
+      <!-- Right: Action Controls ("Saved & Visits" + "Sign In" / User Profile) -->
+      <div class="flex items-center gap-2.5">
+        <!-- Combined Saved & Visits Pill -->
+        <button
+          onclick="openSavedAndVisitsModal('shortlist')"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FFFDF9] hover:bg-[#F2ECE3] border border-[#D5C9B8] text-[#3D3128] text-xs sm:text-sm font-semibold transition"
+          aria-label="Open Saved Properties and Scheduled Visits"
+        >
+          <i class="ph-fill ph-heart text-[#9E6248] text-sm"></i>
+          <span>Saved &amp; Visits</span>
+          <span id="combinedActivityBadge" class="px-2 py-0.5 rounded-full bg-[#F2ECE3] text-[#3D3128] border border-[#E5DDD0] text-xs font-extrabold">
+            1
+          </span>
+        </button>
+
+        <!-- Sign In Pill (Logged-Out State) -->
+        <button
+          id="navSignInBtn"
+          onclick="openAuthModal('student', 'signin')"
+          class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] text-xs sm:text-sm font-bold shadow-2xs transition"
+        >
+          <i class="ph-bold ph-user text-sm"></i>
+          <span>Sign In</span>
+        </button>
+
+        <!-- User Profile Dropdown (Logged-In State) -->
+        <div id="navUserMenuWrapper" class="relative hidden">
+          <button
+            onclick="toggleUserDropdown(event)"
+            class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-[#FFFDF9] hover:bg-[#F2ECE3] border border-[#D5C9B8] transition"
+          >
+            <div id="navUserAvatar" class="w-7 h-7 rounded-full bg-[#3D3128] text-[#FAF7F2] font-extrabold text-xs flex items-center justify-center">
+              RV
+            </div>
+            <span id="navUserName" class="text-xs font-bold text-[#3D3128] hidden sm:inline max-w-[110px] truncate">Rohan Verma</span>
+            <i class="ph-bold ph-caret-down text-xs text-[#8C7E6E]"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="userProfileDropdown" class="hidden absolute right-0 mt-2 w-72 bg-[#FFFDF9] rounded-2xl shadow-xl border border-[#D5C9B8] overflow-hidden z-50">
+            <div class="p-4 bg-[#3D3128] text-[#FAF7F2]">
+              <div class="flex items-center justify-between gap-2">
+                <span id="dropRolePill" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F2ECE3]/15 text-[#F2ECE3]">Bunk &amp; Brew Student</span>
+                <span class="text-[10px] text-[#D5C9B8] font-semibold flex items-center gap-1">
+                  <i class="ph-fill ph-seal-check"></i> Verified
+                </span>
+              </div>
+              <p id="dropFullName" class="text-sm font-extrabold mt-1.5 truncate">Rohan Verma</p>
+              <p id="dropEmail" class="text-xs text-[#E5DDD0] truncate">rohan.12408912@lpu.in</p>
+              <p id="dropMetaInfo" class="text-[11px] text-[#B8A996] mt-1 font-mono">Reg. No: 12408912</p>
+            </div>
+
+            <div class="p-2 space-y-1 text-xs font-semibold text-[#3D3128]">
+              <button onclick="closeUserDropdown(); openSavedAndVisitsModal('shortlist');" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#F2ECE3] transition">
+                <span class="flex items-center gap-2">
+                  <i class="ph-fill ph-heart text-[#9E6248] text-base"></i>
+                  <span>My Shortlist</span>
+                </span>
+                <span id="dropShortlistCount" class="px-2 py-0.5 rounded-full bg-[#F2ECE3] text-[#59483B] font-bold">1</span>
+              </button>
+
+              <button onclick="closeUserDropdown(); openSavedAndVisitsModal('visits');" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#F2ECE3] transition">
+                <span class="flex items-center gap-2">
+                  <i class="ph-bold ph-calendar-check text-[#59483B] text-base"></i>
+                  <span>My Visits</span>
+                </span>
+                <span id="dropVisitsCount" class="px-2 py-0.5 rounded-full bg-[#F2ECE3] text-[#59483B] font-bold">0</span>
+              </button>
+
+              <button id="dropOwnerActionBtn" onclick="closeUserDropdown(); openOwnerListingModal();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#F1F4EF] text-[#3E4D3A] transition">
+                <span class="flex items-center gap-2">
+                  <i class="ph-bold ph-plus-circle text-base"></i>
+                  <span>List / Manage Property (₹0 Fee)</span>
+                </span>
+                <i class="ph-bold ph-arrow-right"></i>
+              </button>
+
+              <div class="border-t border-[#E5DDD0] my-1"></div>
+
+              <button onclick="closeUserDropdown(); handleSwitchAccount();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#F2ECE3] text-[#3D3128] transition font-semibold">
+                <span class="flex items-center gap-2">
+                  <i class="ph-bold ph-arrows-left-right text-[#59483B] text-base"></i>
+                  <span>Switch Account</span>
+                </span>
+                <i class="ph-bold ph-caret-right text-xs text-[#8C7E6E]"></i>
+              </button>
+
+              <button onclick="handleUserLogout()" class="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl hover:bg-[#F8F0EC] text-[#824E37] font-bold transition">
+                <i class="ph-bold ph-sign-out text-base"></i>
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. BREATHABLE HERO WITH BOTANICAL SAGE VINES + UNIFIED SEARCH PILL    -->
+  <!-- ===================================================================== -->
+  <section class="relative overflow-hidden pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 border-b border-[#E5DDD0] bg-gradient-to-b from-[#F1F4EF]/75 via-[#FAF7F2] to-[#F2ECE3]/60">
+    <!-- Trailing Sage & Olive Vines -->
+    <svg class="pointer-events-none absolute top-0 left-0 w-72 sm:w-96 h-44 opacity-45" viewBox="0 0 380 180" fill="none" aria-hidden="true">
+      <path d="M-10 8 C 55 48, 125 18, 195 56 C 245 84, 295 55, 355 78" stroke="#6B7E62" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M18 -4 C 42 56, 85 88, 135 125" stroke="#8A9C7E" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M115 4 C 138 38, 168 44, 205 26" stroke="#7D8F71" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M24 22 C 10 38, 22 56, 36 44 C 42 36, 33 24, 24 22 Z" fill="#7D8F71"/>
+      <path d="M68 33 C 78 16, 98 18, 91 34 C 87 42, 74 39, 68 33 Z" fill="#5D7056"/>
+      <path d="M114 35 C 104 52, 118 68, 130 55 C 135 47, 124 36, 114 35 Z" fill="#9DAE91"/>
+      <path d="M158 42 C 170 25, 190 29, 182 45 C 177 52, 164 49, 158 42 Z" fill="#6B7E62"/>
+      <path d="M204 59 C 194 76, 209 90, 220 77 C 224 69, 213 60, 204 59 Z" fill="#8A9C7E"/>
+      <path d="M254 67 C 266 51, 285 55, 276 70 C 271 77, 259 74, 254 67 Z" fill="#5D7056"/>
+      <path d="M306 68 C 300 82, 313 92, 322 81 C 325 75, 314 68, 306 68 Z" fill="#9DAE91"/>
+      <path d="M52 64 C 38 76, 46 92, 60 83 C 66 77, 59 66, 52 64 Z" fill="#8A9C7E"/>
+      <path d="M88 92 C 74 105, 84 121, 97 111 C 103 105, 95 94, 88 92 Z" fill="#6B7E62"/>
+      <path d="M122 116 C 112 129, 122 142, 133 132 C 137 126, 129 117, 122 116 Z" fill="#9DAE91"/>
+    </svg>
+
+    <svg class="pointer-events-none absolute top-0 right-0 w-72 sm:w-96 h-44 opacity-45 -scale-x-100" viewBox="0 0 380 180" fill="none" aria-hidden="true">
+      <path d="M-10 8 C 55 48, 125 18, 195 56 C 245 84, 295 55, 355 78" stroke="#6B7E62" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M18 -4 C 42 56, 85 88, 135 125" stroke="#8A9C7E" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M24 22 C 10 38, 22 56, 36 44 C 42 36, 33 24, 24 22 Z" fill="#7D8F71"/>
+      <path d="M68 33 C 78 16, 98 18, 91 34 C 87 42, 74 39, 68 33 Z" fill="#5D7056"/>
+      <path d="M114 35 C 104 52, 118 68, 130 55 C 135 47, 124 36, 114 35 Z" fill="#9DAE91"/>
+      <path d="M158 42 C 170 25, 190 29, 182 45 C 177 52, 164 49, 158 42 Z" fill="#6B7E62"/>
+      <path d="M204 59 C 194 76, 209 90, 220 77 C 224 69, 213 60, 204 59 Z" fill="#8A9C7E"/>
+      <path d="M254 67 C 266 51, 285 55, 276 70 C 271 77, 259 74, 254 67 Z" fill="#5D7056"/>
+      <path d="M52 64 C 38 76, 46 92, 60 83 C 66 77, 59 66, 52 64 Z" fill="#8A9C7E"/>
+      <path d="M88 92 C 74 105, 84 121, 97 111 C 103 105, 95 94, 88 92 Z" fill="#6B7E62"/>
+    </svg>
+
+    <div class="relative max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F1F4EF] border border-[#D3DDD0] text-[#3E4D3A] text-xs font-bold mb-4 shadow-2xs">
+        <i class="ph-fill ph-plant text-[#4F614A] text-sm"></i>
+        <span>Haven Living • 50+ Verified &amp; Demo Student PGs around LPU</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#3D3128] leading-[1.15]">
+        Student PGs Around LPU Phagwara
+      </h1>
+      <p class="text-sm sm:text-base text-[#59483B] mt-3 max-w-xl mx-auto leading-relaxed">
+        Find 50+ student PGs, hostels &amp; accommodations across Law Gate, Chaheru, Green Valley, LPU Main Gate, University Road &amp; Phagwara with real-time multi-filtering, transparent pricing, and zero brokerage.
+      </p>
+
+      <!-- Prominent Search Bar (Search by PG Name or Location) -->
+      <div class="relative max-w-xl mx-auto mt-6">
+        <i class="ph-bold ph-magnifying-glass text-[#8C7E6E] absolute left-4 top-1/2 -translate-y-1/2 text-base"></i>
+        <input
+          type="text"
+          id="heroSearchInput"
+          placeholder="Search PG by name or location (e.g. Royal Residency, Law Gate, Chaheru)..."
+          oninput="debouncedSearchInput(this.value)"
+          class="w-full pl-11 pr-4 py-3 rounded-full bg-[#FFFDF9] border border-[#D5C9B8] text-sm text-[#3D3128] placeholder-[#8C7E6E] shadow-xs focus:outline-none focus:border-[#3D3128] transition"
+        />
+      </div>
+
+      <!-- Single Unified 3-Segment Architectural Search Pill + Filters Trigger -->
+      <div class="mt-4 bg-[#FFFDF9] p-2 rounded-3xl sm:rounded-full border border-[#D5C9B8] shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center divide-y sm:divide-y-0 sm:divide-x divide-[#E5DDD0] text-left">
+        
+        <!-- Segment 1: Locality Hub -->
+        <div class="flex-1 px-4 py-2.5 sm:py-1.5">
+          <label for="pillLocalitySelect" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E6E]">
+            Location
+          </label>
+          <select
+            id="pillLocalitySelect"
+            onchange="handlePillChange()"
+            class="w-full text-xs sm:text-sm font-bold text-[#3D3128] bg-transparent focus:outline-none cursor-pointer mt-0.5"
+          >
+            <option value="All">All LPU Locations (≤ 25 km)</option>
+            <option value="Law Gate">Law Gate</option>
+            <option value="Chaheru">Chaheru</option>
+            <option value="Phagwara">Phagwara</option>
+            <option value="Green Valley Area">Green Valley Area</option>
+            <option value="LPU Main Gate Area">LPU Main Gate Area</option>
+            <option value="Nearby University Road">Nearby University Road</option>
+            <option value="Maheru">Maheru</option>
+            <option value="Deep Nagar">Deep Nagar &amp; Cantt</option>
+            <option value="Rama Mandi">Rama Mandi</option>
+          </select>
+        </div>
+
+        <!-- Segment 2: Distance to LPU Gate -->
+        <div class="flex-1 px-4 py-2.5 sm:py-1.5">
+          <label for="pillDistanceSelect" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E6E]">
+            Distance to LPU Gate
+          </label>
+          <select
+            id="pillDistanceSelect"
+            onchange="handlePillChange()"
+            class="w-full text-xs sm:text-sm font-bold text-[#3D3128] bg-transparent focus:outline-none cursor-pointer mt-0.5"
+          >
+            <option value="all">Any Distance (≤ 25 km)</option>
+            <option value="1">≤ 1 km (Walkable)</option>
+            <option value="2">≤ 2 km</option>
+            <option value="5">≤ 5 km (Phagwara / GT Road)</option>
+            <option value="10">≤ 10 km (Deep Nagar / Cantt)</option>
+            <option value="25">≤ 25 km (Full LPU Radius)</option>
+          </select>
+        </div>
+
+        <!-- Segment 3: Sharing Type -->
+        <div class="flex-1 px-4 py-2.5 sm:py-1.5">
+          <label for="pillSharingSelect" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E6E]">
+            Sharing
+          </label>
+          <select
+            id="pillSharingSelect"
+            onchange="handlePillChange()"
+            class="w-full text-xs sm:text-sm font-bold text-[#3D3128] bg-transparent focus:outline-none cursor-pointer mt-0.5"
+          >
+            <option value="all">Any Sharing</option>
+            <option value="Single">Single Sharing</option>
+            <option value="Double">Double Sharing</option>
+            <option value="Triple">Triple Sharing</option>
+          </select>
+        </div>
+
+        <!-- Filters Trigger Button -->
+        <div class="pt-2 sm:pt-0 sm:pl-2 sm:pr-1 flex items-center justify-end">
+          <button
+            onclick="openRefineDrawer()"
+            class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-2xl sm:rounded-full bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] text-xs sm:text-sm font-bold transition shadow-2xs"
+          >
+            <i class="ph-bold ph-sliders-horizontal text-base"></i>
+            <span>All Filters</span>
+            <span id="drawerFilterCountPill" class="hidden px-2 py-0.5 rounded-full bg-[#FAF7F2] text-[#3D3128] text-[11px] font-extrabold">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PROPERTY GRID & RESULTS STATUS                                    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    
+    <!-- Category Quick Tabs (Boys PG / Girls PG / All) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1" id="quickCategoryTabGroup">
+        <button
+          type="button"
+          onclick="setGenderFilter('all')"
+          data-category="all"
+          class="quick-cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-[#3D3128] text-[#FAF7F2] shadow-2xs transition"
+        >
+          All PGs
+        </button>
+        <button
+          type="button"
+          onclick="setGenderFilter('Boys PG')"
+          data-category="Boys PG"
+          class="quick-cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#FFFDF9] hover:bg-[#F2ECE3] border border-[#D5C9B8] text-[#59483B] transition flex items-center gap-1.5"
+        >
+          <i class="ph-bold ph-gender-male text-sm text-[#3E4D3A]"></i>
+          <span>Boys PG</span>
+        </button>
+        <button
+          type="button"
+          onclick="setGenderFilter('Girls PG')"
+          data-category="Girls PG"
+          class="quick-cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#FFFDF9] hover:bg-[#F2ECE3] border border-[#D5C9B8] text-[#59483B] transition flex items-center gap-1.5"
+        >
+          <i class="ph-bold ph-gender-female text-sm text-[#9E6248]"></i>
+          <span>Girls PG</span>
+        </button>
+      </div>
+
+      <!-- Quick Action: Clear All Filters -->
+      <button
+        id="quickResetBtn"
+        onclick="resetAllFilters()"
+        class="hidden text-xs font-bold text-[#9E6248] hover:text-[#824E37] underline underline-offset-2 flex items-center gap-1"
+      >
+        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+        <span>Clear All Filters</span>
+      </button>
+    </div>
+
+    <!-- Minimalist Results Status & Sort Line -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-[#3D3128] flex items-center gap-2">
+          <span><span id="resultsCount">59</span> PG Listings Available</span>
+          <span id="dbLoadingSpinner" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-[#4F614A]">
+            <i class="ph-bold ph-spinner animate-spin"></i> Querying DB...
+          </span>
+        </h2>
+        <p id="activeFilterSummary" class="text-xs text-[#8C7E6E] mt-0.5">
+          All LPU locations • Any distance • Budget up to ₹18,000+/mo
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 self-start sm:self-auto">
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="text-xs font-semibold text-[#8C7E6E]">Sort:</label>
+          <select
+            id="sortSelect"
+            onchange="handleSortChange(this.value)"
+            class="text-xs font-bold text-[#3D3128] bg-[#FFFDF9] hover:bg-[#F2ECE3] border border-[#D5C9B8] rounded-full px-3.5 py-2 focus:outline-none cursor-pointer"
+          >
+            <option value="recommended">Highest Verified Rating</option>
+            <option value="price_asc">Lowest Price (Rent: Low to High)</option>
+            <option value="price_desc">Highest Price (Rent: High to Low)</option>
+            <option value="newest">Newest Listing First</option>
+            <option value="distance_asc">Nearest to LPU Gate</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Responsive Property Grid -->
+    <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Injected dynamically by renderer.js -->
+    </div>
+
+    <!-- Calm Empty State -->
+    <div id="emptyState" class="hidden bg-[#FFFDF9] rounded-3xl border border-[#E5DDD0] p-12 text-center my-6 max-w-lg mx-auto">
+      <div class="w-14 h-14 rounded-2xl bg-[#F2ECE3] text-[#8C7E6E] flex items-center justify-center mx-auto mb-4 border border-[#E5DDD0]">
+        <i class="ph-duotone ph-house-line text-2xl"></i>
+      </div>
+      <h3 class="text-base font-extrabold text-[#3D3128]">No stays match these exact criteria</h3>
+      <p class="text-xs sm:text-sm text-[#8C7E6E] mt-1.5 leading-relaxed">
+        Try expanding the distance radius, switching sharing types, or raising your monthly budget inside Filters.
+      </p>
+      <button
+        onclick="resetAllFilters()"
+        class="mt-5 px-5 py-2.5 rounded-full bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] font-bold text-xs sm:text-sm transition"
+      >
+        Reset All Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-[#E5DDD0] bg-[#FAF7F2] py-6 px-4 sm:px-6 lg:px-8 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8C7E6E]">
+      <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+        <span class="font-bold text-[#3D3128]">Haven Living</span>
+        <span>•</span>
+        <span class="italic text-[#5D7056]">Cozy corner, warm company.</span>
+        <span>•</span>
+        <span>100% Zero-Brokerage LPU Housing (≤ 25 KM Radius)</span>
+        <span id="cloudSyncPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F1F4EF] text-[#3E4D3A] border border-[#D3DDD0] text-[10px] font-semibold">
+          <span id="cloudSyncDot" class="w-1.5 h-1.5 rounded-full bg-[#4F614A]"></span>
+          <span id="cloudSyncText">Ready</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openOwnerListingModal()" class="font-semibold text-[#59483B] hover:text-[#3D3128] underline underline-offset-2">
+          Direct PG Owner / Admin? List or Manage Property (₹0 Fee)
+        </button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-3 pt-3 border-t border-[#E5DDD0]/70 text-[11px] text-[#8C7E6E] text-center sm:text-left">
+      <span><strong>Demonstration Notice:</strong> All 50 fictional PG listings, sample prices, addresses, and images are demonstration data for portal layout and filter testing, and do not represent verified real PG availability.</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 4. FLOATING LPU AI ADVISOR PILL                                       -->
+  <!-- ===================================================================== -->
+  <button
+    onclick="openAiAdvisorModal()"
+    class="fixed bottom-5 right-5 z-30 flex items-center gap-2 px-4 py-3 rounded-full bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] shadow-lg border border-[#59483B] text-xs sm:text-sm font-bold transition transform hover:-translate-y-0.5"
+    aria-label="Ask LPU AI Advisor"
+  >
+    <i class="ph-fill ph-sparkle text-[#E5DDD0] text-base"></i>
+    <span>Ask LPU Advisor</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- 5. PROGRESSIVE DISCLOSURE SLIDE-OVER "REFINE STAY" DRAWER             -->
+  <!-- ===================================================================== -->
+  <div id="refineDrawerBackdrop" onclick="closeRefineDrawer()" class="fixed inset-0 z-40 hidden bg-[#261E18]/50 backdrop-blur-xs transition-opacity"></div>
+
+  <aside
+    id="refineDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#FFFDF9] border-l border-[#D5C9B8] shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    aria-label="Refine Stay Filters"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-[#E5DDD0] flex items-center justify-between bg-[#FAF7F2]">
+      <div>
+        <h3 class="text-lg font-extrabold text-[#3D3128]">Refine Stay</h3>
+        <p class="text-xs text-[#8C7E6E]">Fine-tune budget, occupancy, amenities &amp; curfew preferences</p>
+      </div>
+      <button
+        onclick="closeRefineDrawer()"
+        class="w-9 h-9 rounded-full bg-[#F2ECE3] hover:bg-[#EAE0D2] text-[#3D3128] flex items-center justify-center transition"
+        aria-label="Close filters"
+      >
+        <i class="ph-bold ph-x text-base"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Controls -->
+    <div class="p-6 space-y-6 overflow-y-auto custom-scroll flex-1">
+      
+      <!-- Keyword / Property Name Search -->
+      <div>
+        <label for="drawerSearchInput" class="block text-xs font-extrabold uppercase tracking-wider text-[#8C7E6E] mb-2">
+          Search Property, Locality or Name
+        </label>
+        <div class="relative">
+          <i class="ph-bold ph-magnifying-glass text-[#8C7E6E] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="drawerSearchInput"
+            placeholder="e.g., Royal Residency, Law Gate, Chaheru..."
+            oninput="debouncedSearchInput(this.value)"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#D5C9B8] text-sm text-[#3D3128] placeholder-[#8C7E6E] focus:outline-none focus:border-[#3D3128]"
+          />
+        </div>
+      </div>
+
+      <!-- Monthly Budget Slider (Max & Min) -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <label for="budgetSlider" class="text-xs font-extrabold uppercase tracking-wider text-[#8C7E6E]">
+            Max Monthly Rent
+          </label>
+          <span id="budgetDisplay" class="px-3 py-1 rounded-full bg-[#F2ECE3] border border-[#D5C9B8] text-[#3D3128] text-xs font-extrabold">
+            ₹18,000+/mo
+          </span>
+        </div>
+        <input
+          type="range"
+          id="budgetSlider"
+          min="3000"
+          max="18000"
+          step="500"
+          value="18000"
+          oninput="handleBudgetChange(this.value)"
+        />
+        <div class="flex justify-between text-[11px] font-medium text-[#8C7E6E] mt-2">
+          <span>₹3,000</span>
+          <span>₹10,500</span>
+          <span>₹18,000+</span>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <label for="minBudgetSelect" class="text-xs font-bold text-[#59483B]">Min Rent:</label>
+          <select id="minBudgetSelect" onchange="applyFilters()" class="px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#D5C9B8] text-xs font-bold text-[#3D3128] focus:outline-none">
+            <option value="0">No Minimum (₹0+)</option>
+            <option value="4000">₹4,000+/mo</option>
+            <option value="6000">₹6,000+/mo</option>
+            <option value="8000">₹8,000+/mo</option>
+            <option value="10000">₹10,000+/mo</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Occupancy / Category (Boys PG & Girls PG Only) -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#8C7E6E] mb-2.5">
+          Accommodation Category
+        </label>
+        <div class="grid grid-cols-3 gap-2" id="genderFilterGroup">
+          <button type="button" onclick="setGenderFilter('all')" data-gender="all" class="gender-pill py-2.5 rounded-xl text-xs font-bold border bg-[#3D3128] text-[#FAF7F2] border-[#3D3128] transition">
+            All
+          </button>
+          <button type="button" onclick="setGenderFilter('Boys PG')" data-gender="Boys PG" class="gender-pill py-2.5 rounded-xl text-xs font-semibold border border-[#E5DDD0] bg-[#FAF7F2] text-[#59483B] hover:bg-[#F2ECE3] transition flex items-center justify-center gap-1">
+            <i class="ph-bold ph-gender-male text-xs"></i> Boys PG
+          </button>
+          <button type="button" onclick="setGenderFilter('Girls PG')" data-gender="Girls PG" class="gender-pill py-2.5 rounded-xl text-xs font-semibold border border-[#E5DDD0] bg-[#FAF7F2] text-[#59483B] hover:bg-[#F2ECE3] transition flex items-center justify-center gap-1">
+            <i class="ph-bold ph-gender-female text-xs"></i> Girls PG
+          </button>
+        </div>
+      </div>
+
+      <!-- Air Conditioning Filter -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#8C7E6E] mb-2.5">
+          Air Conditioning
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setAcFilter('all')" data-ac="all" class="ac-filter-btn py-2 px-3 rounded-xl text-xs font-bold bg-[#3D3128] text-[#FAF7F2] border border-[#3D3128] transition">All</button>
+          <button type="button" onclick="setAcFilter('ac')" data-ac="ac" class="ac-filter-btn py-2 px-3 rounded-xl text-xs font-semibold bg-[#FAF7F2] text-[#59483B] border border-[#E5DDD0] hover:bg-[#F2ECE3] transition">AC</button>
+          <button type="button" onclick="setAcFilter('non_ac')" data-ac="non_ac" class="ac-filter-btn py-2 px-3 rounded-xl text-xs font-semibold bg-[#FAF7F2] text-[#59483B] border border-[#E5DDD0] hover:bg-[#F2ECE3] transition">Non-AC</button>
+        </div>
+      </div>
+
+      <!-- Furnished Status Filter -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#8C7E6E] mb-2.5">
+          Furnishing Status
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setFurnishedFilter('all')" data-furnished="all" class="furnished-filter-btn py-2 px-3 rounded-xl text-xs font-bold bg-[#3D3128] text-[#FAF7F2] border border-[#3D3128] transition">All</button>
+          <button type="button" onclick="setFurnishedFilter('Furnished')" data-furnished="Furnished" class="furnished-filter-btn py-2 px-3 rounded-xl text-xs font-semibold bg-[#FAF7F2] text-[#59483B] border border-[#E5DDD0] hover:bg-[#F2ECE3] transition">Furnished</button>
+          <button type="button" onclick="setFurnishedFilter('Unfurnished')" data-furnished="Unfurnished" class="furnished-filter-btn py-2 px-3 rounded-xl text-xs font-semibold bg-[#FAF7F2] text-[#59483B] border border-[#E5DDD0] hover:bg-[#F2ECE3] transition">Unfurnished</button>
+        </div>
+      </div>
+
+      <!-- Essential Facility & Amenities Filters -->
+      <div class="pt-3 border-t border-[#E5DDD0]">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#8C7E6E] mb-2.5">
+          Essential Facilities &amp; Amenities
+        </label>
+        <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-[#3D3128]">
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:bg-[#F2ECE3]">
+            <input type="checkbox" id="filterFoodToggle" onchange="applyFilters()" class="accent-[#3D3128]" />
+            <span>Food / Mess Included</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:bg-[#F2ECE3]">
+            <input type="checkbox" id="filterWifiToggle" onchange="applyFilters()" class="accent-[#3D3128]" />
+            <span>High-Speed Wi-Fi</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:bg-[#F2ECE3]">
+            <input type="checkbox" id="filterBathToggle" onchange="applyFilters()" class="accent-[#3D3128]" />
+            <span>Attached Bathroom</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:bg-[#F2ECE3]">
+            <input type="checkbox" id="filterPowerBackupToggle" onchange="applyFilters()" class="accent-[#3D3128]" />
+            <span>Power Backup (DG)</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:bg-[#F2ECE3]">
+            <input type="checkbox" id="filterLaundryToggle" onchange="applyFilters()" class="accent-[#3D3128]" />
+            <span>Laundry Facility</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:bg-[#F2ECE3]">
+            <input type="checkbox" id="filterParkingToggle" onchange="applyFilters()" class="accent-[#3D3128]" />
+            <span>2-Wheeler / Parking</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:bg-[#F2ECE3]">
+            <input type="checkbox" id="filterRating4Toggle" onchange="applyFilters()" class="accent-[#3D3128]" />
+            <span>Rating 4.0★ &amp; Above</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Toggles: 24/7 No Curfew & Shortlist Only -->
+      <div class="space-y-4 pt-4 border-t border-[#E5DDD0]">
+        <label class="flex items-center justify-between cursor-pointer">
+          <div>
+            <span class="text-sm font-bold text-[#3D3128] block">Open 24 Hours (No Curfew)</span>
+            <span class="text-xs text-[#8C7E6E]">No late-night entry gate restrictions</span>
+          </div>
+          <input type="checkbox" id="noCurfewToggle" onchange="applyFilters()" class="sr-only peer" />
+          <div class="w-11 h-6 bg-[#E5DDD0] rounded-full peer peer-checked:bg-[#3D3128] relative transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-5 after:h-5 after:bg-[#FFFDF9] after:rounded-full after:transition-all peer-checked:after:translate-x-5"></div>
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer">
+          <div>
+            <span class="text-sm font-bold text-[#3D3128] block">Shortlisted Only</span>
+            <span class="text-xs text-[#8C7E6E]">Show properties you hearted</span>
+          </div>
+          <input type="checkbox" id="savedOnlyToggle" onchange="applyFilters()" class="sr-only peer" />
+          <div class="w-11 h-6 bg-[#E5DDD0] rounded-full peer peer-checked:bg-[#9E6248] relative transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-5 after:h-5 after:bg-[#FFFDF9] after:rounded-full after:transition-all peer-checked:after:translate-x-5"></div>
+        </label>
+      </div>
+
+      <!-- Quick LPU AI Advisor Card inside Drawer -->
+      <div class="p-4 rounded-2xl bg-[#F2ECE3] border border-[#D5C9B8] space-y-2.5">
+        <div class="flex items-center gap-2">
+          <i class="ph-fill ph-sparkle text-[#59483B] text-base"></i>
+          <span class="text-xs font-extrabold text-[#3D3128]">Not sure which LPU locality fits best?</span>
+        </div>
+        <p class="text-xs text-[#59483B] leading-relaxed">
+          Compare walking times to Block 32, mess quality, and owner details with Gemini AI.
+        </p>
+        <button
+          type="button"
+          onclick="closeRefineDrawer(); openAiAdvisorModal();"
+          class="w-full py-2.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF7F2] border border-[#D5C9B8] text-[#3D3128] text-xs font-bold transition"
+        >
+          Open LPU AI Advisor
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Sticky Footer -->
+    <div class="px-6 py-4 border-t border-[#E5DDD0] bg-[#FAF7F2] flex items-center justify-between gap-3">
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="px-4 py-2.5 rounded-xl text-xs font-bold text-[#59483B] hover:text-[#3D3128] hover:bg-[#F2ECE3] transition"
+      >
+        Clear All
+      </button>
+      <button
+        type="button"
+        onclick="closeRefineDrawer()"
+        class="flex-1 py-3 rounded-xl bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] text-xs sm:text-sm font-bold transition"
+      >
+        Show <span id="drawerMatchCount">9</span> Stays
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: 360° ROOM INSPECTION & INTERACTIVE 2D ARCHITECTURAL PLAN     -->
+  <!-- ===================================================================== -->
+  <div id="inspectionModal" class="fixed inset-0 z-50 hidden bg-[#261E18]/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 lg:p-6 overflow-y-auto">
+    <div class="bg-[#FFFDF9] w-full max-w-5xl rounded-3xl shadow-2xl border border-[#D5C9B8] overflow-hidden my-auto max-h-[94vh] flex flex-col">
+      
+      <!-- Header -->
+      <div class="px-5 sm:px-6 py-4 bg-[#3D3128] text-[#FAF7F2] flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="inspectOccupancyBadge" class="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-[#F2ECE3]/15 text-[#F2ECE3]">Boys</span>
+            <span id="inspectDistanceBadge" class="text-xs text-[#E5DDD0] flex items-center gap-1">
+              <i class="ph-fill ph-map-pin text-[#D5C9B8]"></i> 0.85 km from LPU Law Gate
+            </span>
+          </div>
+          <h3 id="inspectTitle" class="text-lg sm:text-xl font-extrabold truncate mt-0.5">Sardar Apartment</h3>
+        </div>
+
+        <button onclick="closeInspectionModal()" class="w-10 h-10 rounded-full bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 text-[#FAF7F2] flex items-center justify-center shrink-0 transition" aria-label="Close inspection modal">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="overflow-y-auto custom-scroll p-4 sm:p-6 space-y-6">
+        
+        <!-- Mode Toggle: 360° Gallery vs 2D Floor Layout -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F2ECE3] p-1.5 rounded-2xl border border-[#E5DDD0]">
+          <div class="grid grid-cols-2 gap-1.5 w-full sm:w-auto">
+            <button id="tab360Btn" onclick="switchInspectTab('360')" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#3D3128] text-[#FAF7F2] transition">
+              <i class="ph-bold ph-panorama text-base"></i>
+              <span>Property Photo &amp; 360° View</span>
+            </button>
+            <button id="tabFloorBtn" onclick="switchInspectTab('floor')" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#59483B] hover:text-[#3D3128] transition">
+              <i class="ph-bold ph-blueprint text-base"></i>
+              <span>2D Floor Layout</span>
+            </button>
+          </div>
+
+          <!-- Room Angle Switcher -->
+          <div id="angleSwitcherGroup" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 px-1">
+            <button onclick="switchPanoramaAngle(0)" data-angle="0" class="angle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#3D3128] text-[#FAF7F2] whitespace-nowrap">Primary View</button>
+            <button onclick="switchPanoramaAngle(1)" data-angle="1" class="angle-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FFFDF9] text-[#59483B] border border-[#D5C9B8] hover:bg-[#EAE0D2] whitespace-nowrap">Study &amp; Balcony</button>
+            <button onclick="switchPanoramaAngle(2)" data-angle="2" class="angle-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FFFDF9] text-[#59483B] border border-[#D5C9B8] hover:bg-[#EAE0D2] whitespace-nowrap">Washroom Spec</button>
+          </div>
+        </div>
+
+        <!-- VIEW A: 360-DEGREE PANORAMIC VIEWER -->
+        <div id="view360Container">
+          <div id="panoramaViewport" class="panorama-viewport w-full h-64 sm:h-80 md:h-96 rounded-2xl bg-[#3D3128] border border-[#D5C9B8]">
+            <div id="panoramaStrip" class="panorama-strip flex items-center" style="transform: translateX(-18%);">
+              <img id="panoramaImage" src="" alt="Property Visual Inspection" class="w-full h-full object-cover pointer-events-none select-none" />
+              <div id="panoramaHotspots" class="absolute inset-0"></div>
+            </div>
+
+            <!-- Drag Prompt HUD -->
+            <div class="absolute top-3 left-3 flex items-center gap-2 bg-[#3D3128]/80 backdrop-blur-md text-[#FAF7F2] px-3 py-1.5 rounded-full text-xs font-semibold border border-[#FAF7F2]/15 pointer-events-none">
+              <i class="ph-bold ph-arrows-out-line-horizontal text-[#E5DDD0] text-sm"></i>
+              <span id="panoHudLabel">Drag left or right to pan • Tap + hotspots for specs</span>
+            </div>
+
+            <!-- Auto-Rotate & Center Controls -->
+            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+              <button id="autoPanBtn" onclick="toggleAutoPan()" class="px-3 py-1.5 rounded-full bg-[#3D3128]/85 hover:bg-[#3D3128] text-[#FAF7F2] text-xs font-semibold backdrop-blur-md border border-[#FAF7F2]/15 flex items-center gap-1.5 transition">
+                <i id="autoPanIcon" class="ph-fill ph-play-circle text-[#E5DDD0] text-sm"></i>
+                <span id="autoPanText">Auto-Rotate</span>
+              </button>
+              <button onclick="resetPanoramaPosition()" class="p-1.5 rounded-full bg-[#3D3128]/85 hover:bg-[#3D3128] text-[#FAF7F2] backdrop-blur-md border border-[#FAF7F2]/15" title="Reset Angle">
+                <i class="ph-bold ph-compass text-base"></i>
+              </button>
+            </div>
+
+            <!-- Hotspot Detail Card -->
+            <div id="hotspotInfoCard" class="hidden absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm bg-[#FFFDF9]/95 backdrop-blur-md rounded-xl p-3.5 shadow-lg border border-[#D5C9B8] text-[#3D3128]">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span id="hotspotTag" class="text-[10px] font-bold uppercase tracking-wider text-[#9E6248]">Room Feature</span>
+                  <h4 id="hotspotTitle" class="text-sm font-bold text-[#3D3128]">Orthopedic Bed &amp; Storage</h4>
+                  <p id="hotspotDesc" class="text-xs text-[#59483B] mt-0.5">6×3 ft solid wood cot with 8-inch spring mattress &amp; storage box.</p>
+                </div>
+                <button onclick="hideHotspotInfo()" class="text-[#8C7E6E] hover:text-[#3D3128] p-0.5">
+                  <i class="ph-bold ph-x text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW B: INTERACTIVE 2D ARCHITECTURAL FLOOR LAYOUT -->
+        <div id="viewFloorContainer" class="hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 bg-[#F2ECE3] p-4 sm:p-5 rounded-2xl border border-[#E5DDD0]">
+            <!-- Architectural SVG Blueprint -->
+            <div class="lg:col-span-2 bg-[#FFFDF9] rounded-xl border border-[#D5C9B8] p-3 sm:p-4 flex flex-col items-center justify-center">
+              <div class="w-full flex items-center justify-between text-xs text-[#8C7E6E] mb-2 px-1">
+                <span class="font-bold text-[#3D3128] flex items-center gap-1.5">
+                  <i class="ph-bold ph-ruler text-[#59483B]"></i>
+                  <span id="floorPlanDimensions">Carpet Area: 240 sq.ft (16' × 15')</span>
+                </span>
+                <span class="text-[11px] bg-[#F2ECE3] text-[#59483B] px-2 py-0.5 rounded font-semibold border border-[#E5DDD0]">Click zones to inspect</span>
+              </div>
+
+              <svg viewBox="0 0 520 340" class="w-full h-auto max-h-72 select-none" id="floorPlanSvg">
+                <rect x="20" y="20" width="480" height="300" rx="8" fill="#FAF7F2" stroke="#3D3128" stroke-width="5"/>
+                
+                <!-- Balcony Zone -->
+                <g class="cursor-pointer hover:opacity-90" onclick="selectFloorZone('balcony')">
+                  <rect id="zone-balcony" x="23" y="23" width="85" height="294" fill="#F1F4EF" stroke="#4F614A" stroke-width="2" stroke-dasharray="5,4"/>
+                  <text x="65" y="165" text-anchor="middle" fill="#3E4D3A" font-size="11" font-weight="700" transform="rotate(-90 65 165)">PRIVATE BALCONY (4' × 15')</text>
+                </g>
+
+                <!-- Sleeping Zone -->
+                <g class="cursor-pointer hover:opacity-90" onclick="selectFloorZone('bed')">
+                  <rect id="zone-bed" x="118" y="30" width="225" height="145" rx="6" fill="#F2ECE3" stroke="#59483B" stroke-width="2"/>
+                  <rect x="135" y="45" width="85" height="115" rx="4" fill="#FFFDF9" stroke="#59483B" stroke-width="1.5"/>
+                  <rect x="143" y="52" width="69" height="22" rx="3" fill="#E5DDD0"/>
+                  <text x="177" y="115" text-anchor="middle" fill="#3D3128" font-size="10" font-weight="700">BED 1</text>
+                  <g id="secondBedGroup">
+                    <rect x="240" y="45" width="85" height="115" rx="4" fill="#FFFDF9" stroke="#59483B" stroke-width="1.5"/>
+                    <rect x="248" y="52" width="69" height="22" rx="3" fill="#E5DDD0"/>
+                    <text x="282" y="115" text-anchor="middle" fill="#3D3128" font-size="10" font-weight="700">BED 2</text>
+                  </g>
+                  <text x="230" y="170" text-anchor="middle" fill="#59483B" font-size="10" font-weight="700">SLEEPING AREA</text>
+                </g>
+
+                <!-- Study & Wardrobe Zone -->
+                <g class="cursor-pointer hover:opacity-90" onclick="selectFloorZone('study')">
+                  <rect id="zone-study" x="118" y="185" width="225" height="125" rx="6" fill="#F8F0EC" stroke="#9E6248" stroke-width="2"/>
+                  <rect x="132" y="255" width="110" height="42" rx="3" fill="#FFFDF9" stroke="#9E6248" stroke-width="1.5"/>
+                  <text x="187" y="280" text-anchor="middle" fill="#824E37" font-size="10" font-weight="700">STUDY DESK &amp; CHAIR</text>
+                  <rect x="255" y="235" width="75" height="62" rx="3" fill="#FFFDF9" stroke="#9E6248" stroke-width="1.5"/>
+                  <line x1="292" y1="235" x2="292" y2="297" stroke="#9E6248" stroke-width="1"/>
+                  <text x="292" y="270" text-anchor="middle" fill="#824E37" font-size="9" font-weight="700">WARDROBES</text>
+                </g>
+
+                <!-- Attached Washroom Zone -->
+                <g class="cursor-pointer hover:opacity-90" onclick="selectFloorZone('washroom')">
+                  <rect id="zone-washroom" x="355" y="30" width="135" height="155" rx="6" fill="#EFEAE1" stroke="#8C7E6E" stroke-width="2"/>
+                  <rect x="425" y="40" width="55" height="55" rx="4" fill="#FAF7F2" stroke="#8C7E6E" stroke-width="1"/>
+                  <text x="452" y="71" text-anchor="middle" fill="#59483B" font-size="9" font-weight="700">SHOWER</text>
+                  <rect x="368" y="42" width="42" height="32" rx="3" fill="#FFFDF9" stroke="#8C7E6E" stroke-width="1"/>
+                  <text x="389" y="61" text-anchor="middle" fill="#59483B" font-size="8" font-weight="700">BASIN</text>
+                  <text x="422" y="145" text-anchor="middle" fill="#3D3128" font-size="10" font-weight="700">ATTACHED BATH</text>
+                  <text x="422" y="160" text-anchor="middle" fill="#8C7E6E" font-size="9">(Geyser + Exhaust)</text>
+                </g>
+
+                <!-- Entrance -->
+                <g>
+                  <rect x="355" y="198" width="135" height="112" rx="6" fill="#F2ECE3" stroke="#B8A996" stroke-width="1.5" stroke-dasharray="4,3"/>
+                  <path d="M 435 317 A 48 48 0 0 1 483 269" fill="none" stroke="#59483B" stroke-width="2"/>
+                  <line x1="483" y1="317" x2="483" y2="269" stroke="#3D3128" stroke-width="3"/>
+                  <text x="415" y="252" text-anchor="middle" fill="#59483B" font-size="10" font-weight="700">MAIN ENTRY</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Zone Inspector Panel -->
+            <div class="bg-[#FFFDF9] rounded-xl border border-[#D5C9B8] p-4 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#9E6248]">Zone Specifications</span>
+                <h4 id="zoneSpecTitle" class="text-base font-extrabold text-[#3D3128] mt-1">Sleeping &amp; Bedding Zone</h4>
+                <p id="zoneSpecDesc" class="text-xs text-[#59483B] leading-relaxed mt-2">
+                  Spacious sleeping quarters with individual orthopedic spring mattresses, charging sockets, and under-bed storage boxes.
+                </p>
+
+                <div class="mt-4 space-y-2">
+                  <button onclick="selectFloorZone('bed')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-[#F2ECE3] hover:bg-[#EAE0D2] text-[#3D3128] border border-[#D5C9B8] flex items-center justify-between transition">
+                    <span>1. Sleeping Area</span>
+                    <i class="ph-bold ph-caret-right"></i>
+                  </button>
+                  <button onclick="selectFloorZone('study')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-[#F8F0EC] hover:bg-[#F2E3DC] text-[#824E37] border border-[#E6CFC4] flex items-center justify-between transition">
+                    <span>2. Study Desk &amp; Wardrobe</span>
+                    <i class="ph-bold ph-caret-right"></i>
+                  </button>
+                  <button onclick="selectFloorZone('washroom')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-[#EFEAE1] hover:bg-[#E5DDD0] text-[#59483B] border border-[#D5C9B8] flex items-center justify-between transition">
+                    <span>3. Attached Bath &amp; Geyser</span>
+                    <i class="ph-bold ph-caret-right"></i>
+                  </button>
+                  <button onclick="selectFloorZone('balcony')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-[#F1F4EF] hover:bg-[#E4EBE0] text-[#3E4D3A] border border-[#D3DDD0] flex items-center justify-between transition">
+                    <span>4. Private Sit-out Balcony</span>
+                    <i class="ph-bold ph-caret-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#E5DDD0] text-[11px] text-[#8C7E6E] flex items-center gap-1.5">
+                <i class="ph-fill ph-check-circle text-[#4F614A] text-sm"></i>
+                <span>Natural daylight &amp; cross-ventilation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Owner Contact & Google Maps Verification Bar -->
+        <div class="bg-[#F2ECE3] rounded-2xl p-4 border border-[#E5DDD0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span id="inspectSourceMeta" class="text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E6E]">Direct Owner Contact (Zero Brokerage)</span>
+            <p id="inspectAddressText" class="text-xs font-bold text-[#3D3128] mt-0.5">Simar Enclave, D-11, near LPU Law Gate, Maheru</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap shrink-0">
+            <a id="inspectPhoneLink" href="tel:08289002152" class="px-3.5 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF7F2] border border-[#D5C9B8] text-[#3D3128] text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="ph-bold ph-phone-call text-[#4F614A]"></i>
+              <span id="inspectPhoneText">082890 02152</span>
+            </a>
+            <a id="inspectMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF7F2] border border-[#D5C9B8] text-[#3D3128] text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="ph-bold ph-map-trifold text-[#9E6248]"></i>
+              <span>Google Maps</span>
+            </a>
+            <a id="inspectDirectionsLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF7F2] border border-[#D5C9B8] text-[#3D3128] text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="ph-bold ph-navigation-arrow text-[#4F614A]"></i>
+              <span>Directions from LPU</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Fee Structure, House Rules & Dining -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-[#E5DDD0]">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#8C7E6E]">Fee Structure</span>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="inspectRent" class="text-2xl font-extrabold text-[#3D3128]">₹8,500</span>
+              <span class="text-xs font-medium text-[#8C7E6E]">/ month</span>
+            </div>
+            <div class="mt-3 space-y-1.5 text-xs">
+              <div class="flex justify-between text-[#59483B]">
+                <span>Refundable Deposit:</span>
+                <span id="inspectDeposit" class="font-bold text-[#3D3128]">₹8,500</span>
+              </div>
+              <div class="flex justify-between text-[#59483B]">
+                <span>Brokerage Fee:</span>
+                <span class="font-bold text-[#4F614A]">₹0 (Zero Brokerage)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-[#E5DDD0]">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#8C7E6E]">Curfew &amp; Entry</span>
+            <div id="inspectCurfewBox" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F1F4EF] text-[#3E4D3A] border border-[#D3DDD0] text-xs font-bold">
+              <i class="ph-bold ph-clock"></i>
+              <span id="inspectCurfewText">Open 24 Hours (No Curfew)</span>
+            </div>
+            <ul id="inspectRulesList" class="mt-2.5 space-y-1 text-xs text-[#59483B]"></ul>
+          </div>
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-[#E5DDD0]">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#8C7E6E]">Dining &amp; Meals</span>
+            <p id="inspectMealSummary" class="text-xs font-bold text-[#3D3128] mt-2"></p>
+            <p id="inspectMealMenu" class="text-xs text-[#59483B] mt-1.5 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Included Amenities -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#8C7E6E] mb-2.5">Included Amenities</h4>
+          <div id="inspectAmenitiesList" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Footer CTA -->
+      <div class="px-5 sm:px-6 py-4 bg-[#FAF7F2] border-t border-[#E5DDD0] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <div class="text-xs text-[#59483B]">
+          <span class="font-bold text-[#3D3128]" id="inspectAvailableBeds">3 Beds Left</span> • Direct owner confirmation
+        </div>
+        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+          <button onclick="openBookingFromInspection('visit')" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-[#F2ECE3] hover:bg-[#EAE0D2] border border-[#D5C9B8] text-[#3D3128] font-bold text-xs sm:text-sm transition">
+            Schedule Visit
+          </button>
+          <button onclick="openBookingFromInspection('book')" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] font-bold text-xs sm:text-sm transition">
+            Book Room Inquiry
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: VISIT SCHEDULING & ROOM BOOKING INQUIRY FORM                 -->
+  <!-- ===================================================================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-[#261E18]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#FFFDF9] w-full max-w-xl rounded-3xl shadow-2xl border border-[#D5C9B8] overflow-hidden my-auto">
+      
+      <div class="px-5 py-4 bg-[#3D3128] text-[#FAF7F2] flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D5C9B8]">Zero-Brokerage Student Desk</span>
+          <h3 id="bookingPropertyTitle" class="text-base sm:text-lg font-extrabold">Schedule Visit</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="bookingPhoneLink" href="tel:" class="px-2.5 py-1.5 rounded-xl bg-[#FAF7F2]/15 hover:bg-[#FAF7F2]/25 text-[#FAF7F2] text-xs font-bold inline-flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-phone-call text-sm text-[#D5C9B8]"></i>
+            <span id="bookingPhoneText">Call Owner</span>
+          </a>
+          <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 flex items-center justify-center text-[#FAF7F2] transition">
+            <i class="ph-bold ph-x text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto custom-scroll">
+        <!-- Quick Sign-In Banner for Guests -->
+        <div id="bookingAuthPrompt" class="p-3 rounded-xl bg-[#F2ECE3] border border-[#D5C9B8] flex items-center justify-between gap-2 text-xs">
+          <span class="text-[#3D3128]">Sign in with your <strong>LPU Student Account</strong> to auto-fill details.</span>
+          <button type="button" onclick="closeBookingModal(); openAuthModal('student', 'signin');" class="px-3 py-1.5 rounded-lg bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] font-bold whitespace-nowrap transition">
+            Sign In
+          </button>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div>
+          <label class="block text-xs font-bold text-[#59483B] mb-1.5">Request Type</label>
+          <div class="grid grid-cols-2 gap-2 p-1 bg-[#F2ECE3] rounded-xl border border-[#E5DDD0]">
+            <button type="button" id="modeVisitBtn" onclick="setBookingMode('visit')" class="py-2.5 px-3 rounded-lg text-xs font-bold bg-[#3D3128] text-[#FAF7F2] transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-calendar-plus text-sm"></i>
+              <span>Schedule a Visit</span>
+            </button>
+            <button type="button" id="modeBookBtn" onclick="setBookingMode('book')" class="py-2.5 px-3 rounded-lg text-xs font-semibold text-[#59483B] hover:text-[#3D3128] transition flex items-center justify-center gap-1.5">
+              <i class="ph-bold ph-key text-sm"></i>
+              <span>Room Booking Inquiry</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visit Medium -->
+        <div id="visitMediumGroup">
+          <label class="block text-xs font-bold text-[#59483B] mb-1.5">Preferred Tour Mode</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] cursor-pointer hover:bg-[#F2ECE3] has-[:checked]:border-[#3D3128] has-[:checked]:bg-[#F2ECE3]">
+              <input type="radio" name="visitMedium" value="In-Person Property Tour" checked class="accent-[#3D3128]" />
+              <span class="text-xs font-semibold text-[#3D3128]">In-Person Visit</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] cursor-pointer hover:bg-[#F2ECE3] has-[:checked]:border-[#3D3128] has-[:checked]:bg-[#F2ECE3]">
+              <input type="radio" name="visitMedium" value="Live Video Tour" class="accent-[#3D3128]" />
+              <span class="text-xs font-semibold text-[#3D3128]">Live Video Tour</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Student Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="studentName" class="block text-xs font-bold text-[#59483B] mb-1">Student Full Name *</label>
+            <input type="text" id="studentName" required placeholder="e.g., Rohan Verma" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+          <div>
+            <label for="studentPhone" class="block text-xs font-bold text-[#59483B] mb-1">Mobile / WhatsApp (+91) *</label>
+            <input type="tel" id="studentPhone" required pattern="[0-9+\s-]{10,15}" placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="studentRegNo" class="block text-xs font-bold text-[#59483B] mb-1">LPU Reg. No. / Course *</label>
+            <input type="text" id="studentRegNo" required placeholder="e.g., 12408912 • B.Tech CSE" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+          <div>
+            <label for="preferredSharing" class="block text-xs font-bold text-[#59483B] mb-1">Room Sharing *</label>
+            <select id="preferredSharing" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] text-sm font-medium bg-[#FAF7F2] text-[#3D3128] focus:outline-none focus:border-[#3D3128]"></select>
+          </div>
+        </div>
+
+        <!-- Dates -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="visitDate" class="block text-xs font-bold text-[#59483B] mb-1">Preferred Visit Date *</label>
+            <input type="date" id="visitDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+          <div>
+            <label for="moveInDate" class="block text-xs font-bold text-[#59483B] mb-1">Expected Move-In Date *</label>
+            <input type="date" id="moveInDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+        </div>
+
+        <!-- Time Slots -->
+        <div>
+          <label class="block text-xs font-bold text-[#59483B] mb-1.5">Preferred Time Slot *</label>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+            <label class="flex items-center justify-center p-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] cursor-pointer text-xs font-semibold text-[#59483B] hover:bg-[#F2ECE3] has-[:checked]:bg-[#3D3128] has-[:checked]:text-[#FAF7F2] has-[:checked]:border-[#3D3128] transition">
+              <input type="radio" name="timeSlot" value="10:00 AM" checked class="sr-only" />
+              <span>10:00 AM</span>
+            </label>
+            <label class="flex items-center justify-center p-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] cursor-pointer text-xs font-semibold text-[#59483B] hover:bg-[#F2ECE3] has-[:checked]:bg-[#3D3128] has-[:checked]:text-[#FAF7F2] has-[:checked]:border-[#3D3128] transition">
+              <input type="radio" name="timeSlot" value="11:30 AM" class="sr-only" />
+              <span>11:30 AM</span>
+            </label>
+            <label class="flex items-center justify-center p-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] cursor-pointer text-xs font-semibold text-[#59483B] hover:bg-[#F2ECE3] has-[:checked]:bg-[#3D3128] has-[:checked]:text-[#FAF7F2] has-[:checked]:border-[#3D3128] transition">
+              <input type="radio" name="timeSlot" value="02:00 PM" class="sr-only" />
+              <span>02:00 PM</span>
+            </label>
+            <label class="flex items-center justify-center p-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] cursor-pointer text-xs font-semibold text-[#59483B] hover:bg-[#F2ECE3] has-[:checked]:bg-[#3D3128] has-[:checked]:text-[#FAF7F2] has-[:checked]:border-[#3D3128] transition">
+              <input type="radio" name="timeSlot" value="04:30 PM" class="sr-only" />
+              <span>04:30 PM</span>
+            </label>
+            <label class="flex items-center justify-center p-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] cursor-pointer text-xs font-semibold text-[#59483B] hover:bg-[#F2ECE3] has-[:checked]:bg-[#3D3128] has-[:checked]:text-[#FAF7F2] has-[:checked]:border-[#3D3128] transition col-span-2 sm:col-span-1">
+              <input type="radio" name="timeSlot" value="06:00 PM" class="sr-only" />
+              <span>06:00 PM</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] font-bold text-sm transition flex items-center justify-center gap-2">
+          <i class="ph-bold ph-check-circle text-lg"></i>
+          <span id="submitBookingBtnText">Confirm Visit Schedule</span>
+        </button>
+      </form>
+
+      <!-- Booking Success State -->
+      <div id="bookingSuccessView" class="hidden p-6 sm:p-8 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-[#F1F4EF] border border-[#D3DDD0] text-[#4F614A] flex items-center justify-center mx-auto">
+          <i class="ph-fill ph-check-circle text-4xl"></i>
+        </div>
+        <div>
+          <span id="bookingRefBadge" class="inline-block px-3 py-1 rounded-full bg-[#F2ECE3] border border-[#D5C9B8] text-[#59483B] font-mono text-xs font-bold">REF: #LPU-CS-8492</span>
+          <h4 class="text-xl font-extrabold text-[#3D3128] mt-2">Request Confirmed!</h4>
+          <p id="bookingSuccessSummary" class="text-sm text-[#59483B] mt-1 max-w-md mx-auto"></p>
+        </div>
+
+        <div class="bg-[#F2ECE3] rounded-2xl p-4 border border-[#E5DDD0] text-left text-xs space-y-2 max-w-md mx-auto">
+          <div class="flex justify-between">
+            <span class="text-[#8C7E6E]">Property:</span>
+            <span id="confPropName" class="font-bold text-[#3D3128]"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#8C7E6E]">Date &amp; Time:</span>
+            <span id="confDateTime" class="font-bold text-[#3D3128]"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#8C7E6E]">Sharing:</span>
+            <span id="confSharing" class="font-bold text-[#3D3128]"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+          <button onclick="closeBookingModal(); openSavedAndVisitsModal('visits');" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] font-bold text-xs sm:text-sm transition">
+            View in Saved &amp; Visits
+          </button>
+          <button onclick="closeBookingModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#F2ECE3] hover:bg-[#EAE0D2] border border-[#D5C9B8] text-[#3D3128] font-semibold text-xs sm:text-sm transition">
+            Continue Browsing
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: COMBINED "SAVED & VISITS" MODAL                              -->
+  <!-- ===================================================================== -->
+  <div id="savedVisitsModal" class="fixed inset-0 z-50 hidden bg-[#261E18]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#FFFDF9] w-full max-w-lg rounded-3xl shadow-2xl border border-[#D5C9B8] overflow-hidden">
+      <div class="px-5 py-4 bg-[#3D3128] text-[#FAF7F2] flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold">Your Saved Stays &amp; Visits</h3>
+          <p class="text-[11px] text-[#D5C9B8]">Compare shortlisted PGs or manage upcoming tours</p>
+        </div>
+        <button onclick="closeSavedAndVisitsModal()" class="w-9 h-9 rounded-full bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 flex items-center justify-center text-[#FAF7F2] transition">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+      </div>
+
+      <!-- Inner Tabs -->
+      <div class="p-3 bg-[#F2ECE3] border-b border-[#E5DDD0] grid grid-cols-2 gap-1.5">
+        <button id="svTabShortlist" onclick="switchSavedVisitsTab('shortlist')" class="py-2 px-3 rounded-xl text-xs font-bold bg-[#3D3128] text-[#FAF7F2] transition">
+          Shortlisted PGs (<span id="svShortlistTabCount">1</span>)
+        </button>
+        <button id="svTabVisits" onclick="switchSavedVisitsTab('visits')" class="py-2 px-3 rounded-xl text-xs font-semibold text-[#59483B] hover:text-[#3D3128] transition">
+          Scheduled Visits (<span id="svVisitsTabCount">0</span>)
+        </button>
+      </div>
+
+      <div id="savedVisitsContent" class="p-5 space-y-3 max-h-[68vh] overflow-y-auto custom-scroll">
+        <!-- Injected dynamically by booking.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: GOOGLE AI STUDIO (GEMINI) LPU ACCOMMODATION ADVISOR          -->
+  <!-- ===================================================================== -->
+  <div id="aiAdvisorModal" class="fixed inset-0 z-50 hidden bg-[#261E18]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#FFFDF9] w-full max-w-2xl rounded-3xl shadow-2xl border border-[#D5C9B8] overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-4 bg-[#3D3128] text-[#FAF7F2] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#FAF7F2]/10 flex items-center justify-center">
+            <i class="ph-fill ph-sparkle text-[#E5DDD0] text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold">LPU AI Accommodation Advisor</h3>
+            <p class="text-[11px] text-[#D5C9B8]">Grounded on 9 Google Maps-verified LPU properties</p>
+          </div>
+        </div>
+        <button onclick="closeAiAdvisorModal()" class="w-9 h-9 rounded-full bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 flex items-center justify-center text-[#FAF7F2] transition">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+      </div>
+
+      <!-- Prompt Chips -->
+      <div class="px-4 py-2.5 bg-[#F2ECE3] border-b border-[#E5DDD0] flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button onclick="sendQuickAiPrompt('Compare Sardar Apartment and Five Fifty Apartments under ₹10,500/mo')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#EAE0D2] border border-[#D5C9B8] text-[11px] font-semibold text-[#3D3128] whitespace-nowrap transition">
+          Sardar vs Five Fifty
+        </button>
+        <button onclick="sendQuickAiPrompt('Which verified PGs near LPU Law Gate have 24/7 entry?')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#EAE0D2] border border-[#D5C9B8] text-[11px] font-semibold text-[#3D3128] whitespace-nowrap transition">
+          24/7 Law Gate PGs
+        </button>
+        <button onclick="sendQuickAiPrompt('Draft a polite WhatsApp inquiry to Sardar Apartment (082890 02152) for double sharing')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#EAE0D2] border border-[#D5C9B8] text-[11px] font-semibold text-[#3D3128] whitespace-nowrap transition">
+          Draft Owner Inquiry
+        </button>
+      </div>
+
+      <!-- Chat Feed -->
+      <div id="aiChatMessages" class="p-4 sm:p-5 space-y-3.5 overflow-y-auto custom-scroll flex-1 bg-[#FAF7F2]">
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-[#3D3128] text-[#FAF7F2] flex items-center justify-center shrink-0 mt-0.5">
+            <i class="ph-fill ph-sparkle text-sm text-[#E5DDD0]"></i>
+          </div>
+          <div class="bg-[#FFFDF9] border border-[#E5DDD0] rounded-2xl rounded-tl-xs p-3.5 text-xs sm:text-sm text-[#59483B] max-w-[88%] leading-relaxed">
+            <p class="font-bold text-[#3D3128] mb-1">Welcome to Haven Living LPU Advisor</p>
+            <p>Ask me to compare real Google-verified LPU residences (<strong class="text-[#3D3128]">Sardar Apartment 5.0★</strong>, <strong class="text-[#3D3128]">Five Fifty Apartments 4.9★</strong>, <strong class="text-[#3D3128]">Several Points Hostel 4.9★</strong>), check walking distance to LPU gates, or draft a direct owner message.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <form onsubmit="handleAiChatSubmit(event)" class="p-3.5 bg-[#FFFDF9] border-t border-[#E5DDD0] flex items-center gap-2 shrink-0">
+        <input
+          type="text"
+          id="aiChatInput"
+          placeholder="Ask about commute to Block 32, budget comparison, owner phone..."
+          class="flex-1 px-4 py-2.5 rounded-full border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-xs sm:text-sm focus:outline-none focus:border-[#3D3128]"
+          required
+        />
+        <button type="submit" id="aiSendBtn" class="px-4 py-2.5 rounded-full bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+          <span>Ask</span>
+          <i class="ph-bold ph-paper-plane-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: DUAL-ROLE LOGIN & SIGN UP MODAL                              -->
+  <!-- ===================================================================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-[#261E18]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#FFFDF9] w-full max-w-md rounded-3xl shadow-2xl border border-[#D5C9B8] overflow-hidden my-auto">
+      
+      <div class="px-5 py-4 bg-[#3D3128] text-[#FAF7F2] flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D3DDD0]">Haven Living • Cozy corner, warm company</span>
+          <h3 id="authModalTitle" class="text-lg font-extrabold">Sign In to Haven Living</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 flex items-center justify-center text-[#FAF7F2] transition">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4 max-h-[84vh] overflow-y-auto custom-scroll">
+        <!-- Known Accounts / Account Switcher List (Visible when multiple accounts exist) -->
+        <div id="authKnownAccountsSection" class="hidden p-3 rounded-2xl bg-[#F2ECE3] border border-[#D5C9B8] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E6E]">Switch to Known Account</span>
+            <button type="button" onclick="clearKnownAccounts()" class="text-[10px] font-bold text-[#9E6248] hover:underline">Clear History</button>
+          </div>
+          <div id="authKnownAccountsList" class="space-y-1.5 max-h-36 overflow-y-auto custom-scroll"></div>
+        </div>
+
+        <!-- Role Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#F2ECE3] rounded-xl border border-[#E5DDD0]">
+          <button type="button" id="roleTabStudent" onclick="switchAuthRole('student')" class="py-2.5 px-3 rounded-lg text-xs font-bold bg-[#3D3128] text-[#FAF7F2] transition flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-graduation-cap text-base"></i>
+            <span>LPU Student</span>
+          </button>
+          <button type="button" id="roleTabOwner" onclick="switchAuthRole('owner')" class="py-2.5 px-3 rounded-lg text-xs font-semibold text-[#59483B] hover:text-[#3D3128] transition flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-buildings text-base"></i>
+            <span>Owner / Admin</span>
+          </button>
+        </div>
+
+        <!-- Sign In / Sign Up Switch + Demo Login -->
+        <div class="flex items-center justify-between border-b border-[#E5DDD0] pb-2">
+          <div class="flex items-center gap-4">
+            <button type="button" id="modeTabSignIn" onclick="switchAuthMode('signin')" class="text-xs font-extrabold text-[#3D3128] border-b-2 border-[#3D3128] pb-1.5 -mb-2.5 transition">
+              Sign In
+            </button>
+            <button type="button" id="modeTabSignUp" onclick="switchAuthMode('signup')" class="text-xs font-semibold text-[#8C7E6E] hover:text-[#3D3128] pb-1.5 -mb-2.5 transition">
+              Create Account
+            </button>
+          </div>
+
+          <button type="button" id="demoQuickFillBtn" onclick="handleDemoLogin()" class="text-[11px] font-bold text-[#3E4D3A] hover:bg-[#E4EBE0] bg-[#F1F4EF] px-2.5 py-1 rounded-lg border border-[#D3DDD0] transition">
+            Demo Student Login
+          </button>
+        </div>
+
+        <!-- Student Google Sign-In -->
+        <div id="studentGoogleSection" class="space-y-3">
+          <button type="button" onclick="handleGoogleSignIn()" class="w-full py-2.5 px-4 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] hover:bg-[#F2ECE3] text-[#3D3128] font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>Continue with Google (@lpu.in / Gmail)</span>
+          </button>
+
+          <div class="relative flex py-1 items-center">
+            <div class="flex-grow border-t border-[#E5DDD0]"></div>
+            <span class="flex-shrink mx-3 text-[11px] font-semibold text-[#8C7E6E] uppercase">or with email</span>
+            <div class="flex-grow border-t border-[#E5DDD0]"></div>
+          </div>
+        </div>
+
+        <!-- Direct Owner Zero-Brokerage Pledge -->
+        <div id="ownerPledgeBanner" class="hidden p-3 rounded-xl bg-[#F1F4EF] border border-[#D3DDD0] text-[#3E4D3A] text-xs space-y-1">
+          <div class="flex items-center gap-1.5 font-extrabold">
+            <i class="ph-fill ph-shield-check text-base text-[#4F614A]"></i>
+            <span>100% Zero-Brokerage Direct Owner &amp; Admin Portal</span>
+          </div>
+          <p class="text-[11px] text-[#4F614A] leading-relaxed">
+            Commission agents are strictly prohibited. List or manage verified LPU rooms with ₹0 fee.
+          </p>
+        </div>
+
+        <!-- Form -->
+        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+          <div id="authNameGroup" class="hidden">
+            <label for="authFullName" id="authNameLabel" class="block text-xs font-bold text-[#59483B] mb-1">Full Name *</label>
+            <input type="text" id="authFullName" placeholder="e.g., Ananya Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+
+          <div id="authRegNoGroup" class="hidden">
+            <label for="authRegNo" class="block text-xs font-bold text-[#59483B] mb-1">LPU Registration Number (8-digit) *</label>
+            <input type="text" id="authRegNo" pattern="[0-9]{8}" maxlength="8" placeholder="12408912" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm font-mono focus:outline-none focus:border-[#3D3128]" />
+          </div>
+
+          <div id="authOwnerExtraGroup" class="hidden space-y-3">
+            <div>
+              <label for="authPgName" class="block text-xs font-bold text-[#59483B] mb-1">PG / Apartment Building Name *</label>
+              <input type="text" id="authPgName" placeholder="e.g., Khalsa Heights PG, Law Gate" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm focus:outline-none focus:border-[#3D3128]" />
+            </div>
+            <div>
+              <label for="authOwnerPhone" class="block text-xs font-bold text-[#59483B] mb-1">Direct Owner Mobile (+91) *</label>
+              <input type="tel" id="authOwnerPhone" placeholder="+91 98140 12345" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm focus:outline-none focus:border-[#3D3128]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="authEmail" class="block text-xs font-bold text-[#59483B] mb-1">Email Address *</label>
+            <input type="email" id="authEmail" required placeholder="rohan.12408912@lpu.in" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+
+          <div>
+            <label for="authPassword" class="block text-xs font-bold text-[#59483B] mb-1">Password *</label>
+            <div class="relative">
+              <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] placeholder-[#8C7E6E] text-sm focus:outline-none focus:border-[#3D3128]" />
+              <button type="button" onclick="toggleAuthPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#8C7E6E] hover:text-[#3D3128]">
+                <i id="authEyeIcon" class="ph-bold ph-eye text-base"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="ownerAntiBrokerBox" class="hidden pt-1">
+            <label class="flex items-start gap-2 cursor-pointer text-xs text-[#59483B]">
+              <input type="checkbox" id="ownerNoBrokerCheck" class="mt-0.5 accent-[#4F614A] rounded" />
+              <span>I confirm I am the <strong class="text-[#3D3128]">direct owner/caretaker</strong> and charge <strong class="text-[#3D3128]">₹0 brokerage</strong>.</span>
+            </label>
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-[#3D3128] hover:bg-[#59483B] text-[#FAF7F2] font-bold text-sm transition flex items-center justify-center gap-2">
+            <span id="authSubmitBtnText">Sign In as LPU Student</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: DIRECT PG OWNER & ADMIN — PUBLISH / MANAGE PROPERTIES        -->
+  <!-- ===================================================================== -->
+  <div id="ownerListingModal" class="fixed inset-0 z-50 hidden bg-[#261E18]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#FFFDF9] w-full max-w-2xl rounded-3xl shadow-2xl border border-[#D5C9B8] overflow-hidden my-auto">
+      <div class="px-5 py-4 bg-[#3E4D3A] text-[#FAF7F2] flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D3DDD0]">Zero-Brokerage Owner &amp; Admin Desk</span>
+          <h3 class="text-base sm:text-lg font-extrabold">Add, Edit or Manage LPU Properties</h3>
+        </div>
+        <button onclick="closeOwnerListingModal()" class="w-9 h-9 rounded-full bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 flex items-center justify-center text-[#FAF7F2] transition">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+      </div>
+
+      <!-- Admin Mode Switcher -->
+      <div class="p-2.5 bg-[#F2ECE3] border-b border-[#E5DDD0] grid grid-cols-2 gap-2">
+        <button type="button" id="adminTabFormBtn" onclick="switchOwnerAdminTab('form')" class="py-2 px-3 rounded-xl text-xs font-bold bg-[#3E4D3A] text-[#FAF7F2] transition">
+          Add / Edit Property Record
+        </button>
+        <button type="button" id="adminTabListBtn" onclick="switchOwnerAdminTab('list')" class="py-2 px-3 rounded-xl text-xs font-semibold text-[#59483B] hover:text-[#3D3128] transition">
+          Manage Database (<span id="adminTotalRecordsCount">9</span>)
+        </button>
+      </div>
+
+      <form id="ownerPropertyForm" onsubmit="handleOwnerPublishProperty(event)" class="p-5 sm:p-6 space-y-3.5 max-h-[76vh] overflow-y-auto custom-scroll">
+        <input type="hidden" id="editPropertyId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">PG / Hostel Name *</label>
+            <input type="text" id="newPgName" required placeholder="e.g., Gill Residency PG" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">LPU Locality Hub *</label>
+            <select id="newPgHub" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] text-sm bg-[#FAF7F2] text-[#3D3128] focus:outline-none focus:border-[#3D3128]">
+              <option value="Law Gate">Law Gate</option>
+              <option value="Maheru">Maheru</option>
+              <option value="Chaheru">Chaheru</option>
+              <option value="Phagwara">Phagwara</option>
+              <option value="Deep Nagar">Deep Nagar</option>
+              <option value="Rama Mandi">Rama Mandi</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#59483B] mb-1">Complete Street Address *</label>
+          <input type="text" id="newPgAddress" required placeholder="e.g., Plot 42, Simar Enclave, near LPU Law Gate, Maheru, Phagwara" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">Monthly Rent (₹)</label>
+            <input type="number" id="newPgRent" min="0" max="35000" placeholder="Leave 0 if unverified" value="7500" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">Deposit (₹)</label>
+            <input type="number" id="newPgDeposit" min="0" max="50000" placeholder="Leave 0 if unverified" value="5000" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">Dist. to LPU (km) *</label>
+            <input type="number" id="newPgDistance" required step="0.1" min="0.2" max="25" value="0.9" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">Occupancy *</label>
+            <select id="newPgOccupancy" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] text-sm bg-[#FAF7F2] text-[#3D3128] focus:outline-none focus:border-[#3D3128]">
+              <option value="Boys">Boys</option>
+              <option value="Girls">Girls</option>
+              <option value="Co-ed">Co-ed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">Direct Owner Phone</label>
+            <input type="tel" id="newPgPhone" placeholder="Contact Owner / +91..." class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">Verification Status</label>
+            <select id="newPgVerification" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] text-sm bg-[#FAF7F2] text-[#3D3128] focus:outline-none focus:border-[#3D3128]">
+              <option value="Direct Owner Verified">Direct Owner Verified</option>
+              <option value="Google Verified">Google Verified</option>
+              <option value="Directory Listed">Directory Listed</option>
+              <option value="Details Not Verified">Details Not Verified</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">Genuine Property Photo URL (Optional)</label>
+            <input type="url" id="newPgPhotoUrl" placeholder="Leave blank if Photo Not Available" class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#59483B] mb-1">Google Maps URL (Optional)</label>
+            <input type="url" id="newPgMapsUrl" placeholder="https://www.google.com/maps/..." class="w-full px-3 py-2 rounded-xl border border-[#D5C9B8] bg-[#FAF7F2] text-[#3D3128] text-sm focus:outline-none focus:border-[#3D3128]" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 pt-1">
+          <label class="flex items-center gap-2 text-xs font-bold text-[#3D3128] cursor-pointer">
+            <input type="checkbox" id="newPgNoCurfew" checked class="accent-[#4F614A]" />
+            <span>Open 24 Hours (No Curfew)</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-bold text-[#3D3128] cursor-pointer">
+            <input type="checkbox" id="newPgAc" checked class="accent-[#4F614A]" />
+            <span>AC Available</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-bold text-[#3D3128] cursor-pointer">
+            <input type="checkbox" id="newPgFood" checked class="accent-[#4F614A]" />
+            <span>Food / Mess Available</span>
+          </label>
+        </div>
+
+        <button type="submit" id="ownerSubmitBtn" class="w-full py-3 rounded-xl bg-[#4F614A] hover:bg-[#3E4D3A] text-[#FAF7F2] font-bold text-sm transition">
+          Save &amp; Publish Property Record (₹0 Fee)
+        </button>
+      </form>
+
+      <!-- Admin Database Management List View -->
+      <div id="adminDatabaseListView" class="hidden p-5 space-y-3 max-h-[76vh] overflow-y-auto custom-scroll">
+        <!-- Injected dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 left-5 z-50 hidden bg-[#3D3128] text-[#FAF7F2] px-4 py-3 rounded-full shadow-xl border border-[#59483B] flex items-center gap-2 text-xs sm:text-sm font-semibold">
+    <i class="ph-fill ph-check-circle text-[#D5C9B8] text-base"></i>
+    <span id="toastMessage">Saved to shortlist</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SEGREGATED MODULAR JAVASCRIPT PIPELINE (Order of Roadmap)           -->
+  <!-- ===================================================================== -->
+  <!-- Phase 3: Structured Data -->
+  <script src="js/data/properties.js"></script>
+  <!-- Phase 3: Dynamic Property Card Renderer -->
+  <script src="js/modules/renderer.js"></script>
+  <!-- Phase 4: Search & Multi-Filter Engine -->
+  <script src="js/modules/filter.js"></script>
+  <!-- Phase 5: 360 Panoramic Viewer & Architectural Floor Plan -->
+  <script src="js/modules/viewer360.js"></script>
+  <!-- Phase 6: Booking Form, Persistence & Visits -->
+  <script src="js/modules/booking.js"></script>
+  <!-- Phase 4/Main App Controller (Auth, AI Advisor, Event Wiring & Lifecycle) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

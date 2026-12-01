@@ -1,0 +1,63 @@
+/**
+ * Haven Living — Modal & 360° Inspection Styles
+ * Phase 5: 360° Room Viewer & Floor Layout
+ */
+
+/* 360 Panoramic Drag & Touch Viewer */
+.panorama-viewport {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.panorama-viewport:active {
+  cursor: grabbing;
+}
+
+.panorama-strip {
+  position: relative;
+  height: 100%;
+  width: 240%;
+  will-change: transform;
+  transition: transform 0.05s linear;
+}
+
+.panorama-strip.smooth-reset {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pulsing Feature Hotspots */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-cream-100, #FAF7F2);
+  animation: pulse-ring 2s infinite;
+}
+
+/* 2D Architectural Floor Plan Interactive Zones */
+#floorPlanSvg g {
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+#floorPlanSvg g:hover {
+  filter: brightness(0.96);
+}
